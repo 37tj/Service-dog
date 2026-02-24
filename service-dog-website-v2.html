@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PawCertify Canada – Service Dog & ESA Certification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1a3a2a;
+    --forest-mid: #2d5a40;
+    --sage: #4a7c59;
+    --mint: #7fb896;
+    --cream: #f7f3ec;
+    --warm-white: #fdfaf5;
+    --gold: #c8963e;
+    --gold-light: #e8b86d;
+    --charcoal: #2a2a2a;
+    --text: #3d3d3d;
+    --text-light: #6b6b6b;
+    --border: #ddd8ce;
+    --shadow: 0 4px 24px rgba(26,58,42,0.10);
+    --shadow-lg: 0 12px 48px rgba(26,58,42,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  h1,h2,h3,h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* ─── PAGE SYSTEM ─── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(253,250,245,0.96);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--forest);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 26px;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a, .nav-links button {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .nav-links a:hover, .nav-links button:hover { color: var(--forest-mid); }
+
+  .nav-cta {
+    background: var(--forest) !important;
+    color: white !important;
+    padding: 9px 20px;
+    border-radius: 6px;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--forest-mid) !important; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+  }
+  .hamburger span { width: 24px; height: 2px; background: var(--forest); display: block; }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 68px;
+    left: 0; right: 0;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 20px 5%;
+    z-index: 999;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a, .mobile-menu button {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    background: none;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    text-align: left;
+  }
+
+  /* ─── BUTTONS ─── */
+  .btn-primary {
+    background: var(--gold);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover { background: #b8823a; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(200,150,62,0.35); }
+
+  .btn-secondary {
+    background: transparent;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-block;
+    border: 1.5px solid rgba(255,255,255,0.45);
+    transition: all 0.2s;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-secondary:hover { border-color: white; background: rgba(255,255,255,0.09); }
+
+  .btn-outline-dark {
+    background: transparent;
+    color: var(--forest);
+    padding: 13px 26px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    display: inline-block;
+    border: 1.5px solid var(--forest);
+    transition: all 0.2s;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-outline-dark:hover { background: var(--forest); color: white; }
+
+  /* ─── SECTION COMMONS ─── */
+  section { padding: 80px 5%; }
+
+  .section-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: var(--forest);
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 1.05rem;
+    color: var(--text-light);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 4px;
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 90vh;
+    background: var(--forest);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 80px 5%;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -80px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,150,62,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content { max-width: 660px; position: relative; z-index: 1; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,150,62,0.18);
+    border: 1px solid rgba(200,150,62,0.38);
+    color: var(--gold-light);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    color: white;
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero h1 em { color: var(--gold-light); font-style: italic; }
+
+  .hero p {
+    color: rgba(255,255,255,0.78);
+    font-size: 1.1rem;
+    margin-bottom: 36px;
+    line-height: 1.75;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp 0.8s 0.3s ease both; }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 56px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--gold-light); display: block; }
+  .stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.58); font-weight: 500; }
+
+  .hero-visual {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 360px;
+    height: 400px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7rem;
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0 0 60px rgba(200,150,62,0.06);
+  }
+
+  /* ─── TRUST BAR ─── */
+  .trust-bar {
+    background: var(--forest);
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: rgba(255,255,255,0.82);
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  .trust-item span { font-size: 1.1rem; }
+
+  /* ─── CERT TYPES ─── */
+  .cert-section { background: var(--cream); }
+
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .cert-card {
+    background: white;
+    border-radius: 18px;
+    padding: 36px;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cert-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--forest);
+  }
+  .cert-card:nth-child(2)::before { background: var(--gold); }
+  .cert-card:nth-child(3)::before { background: var(--sage); }
+  .cert-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+
+  .cert-icon {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    background: var(--cream);
+  }
+
+  .cert-card h3 { font-size: 1.5rem; color: var(--forest); margin-bottom: 10px; }
+  .cert-card p { color: var(--text-light); font-size: 0.95rem; line-height: 1.65; margin-bottom: 20px; }
+
+  .cert-features { list-style: none; margin-bottom: 28px; }
+  .cert-features li {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.9rem; padding: 5px 0; color: var(--text);
+  }
+  .cert-features li::before { content: '✓'; color: var(--sage); font-weight: 700; font-size: 0.85rem; }
+
+  .cert-price { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--text-light); margin-bottom: 14px; }
+  .cert-price span { font-size: 2.2rem; color: var(--forest); font-weight: 700; }
+
+  /* ─── HOW IT WORKS ─── */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  .step-card { text-align: center; padding: 32px 20px; }
+
+  .step-num {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--forest);
+    color: white;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+  }
+
+  .step-card h3 { font-size: 1.2rem; color: var(--forest); margin-bottom: 10px; }
+  .step-card p { font-size: 0.9rem; color: var(--text-light); line-height: 1.65; }
+
+  /* ─── QUIZ ─── */
+  .quiz-section { background: var(--forest); }
+
+  .quiz-container {
+    max-width: 680px;
+    margin: 48px auto 0;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 20px;
+    padding: 40px;
+  }
+
+  .quiz-step { display: none; }
+  .quiz-step.active { display: block; }
+
+  .quiz-question {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    color: white;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .quiz-options { display: flex; flex-direction: column; gap: 12px; }
+
+  .quiz-option {
+    background: rgba(255,255,255,0.08);
+    border: 1.5px solid rgba(255,255,255,0.18);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .quiz-option:hover, .quiz-option.selected {
+    background: rgba(200,150,62,0.25);
+    border-color: var(--gold);
+  }
+
+  .quiz-progress { display: flex; gap: 8px; justify-content: center; margin-bottom: 28px; }
+  .progress-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.22); transition: background 0.3s; }
+  .progress-dot.active { background: var(--gold); }
+  .progress-dot.done { background: var(--mint); }
+
+  .quiz-result { text-align: center; color: white; }
+  .quiz-result h3 { font-size: 1.8rem; margin-bottom: 12px; color: var(--gold-light); }
+  .quiz-result p { color: rgba(255,255,255,0.82); margin-bottom: 24px; font-size: 1rem; line-height: 1.65; }
+
+  /* ─── PRICING ─── */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+    align-items: start;
+  }
+
+  .pricing-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 36px;
+    transition: all 0.3s;
+  }
+  .pricing-card:hover { box-shadow: var(--shadow-lg); }
+
+  .pricing-card.featured {
+    background: var(--forest);
+    border-color: var(--forest);
+    transform: scale(1.03);
+    box-shadow: var(--shadow-lg);
+  }
+  .pricing-card.featured h3,
+  .pricing-card.featured .price-num { color: white; }
+  .pricing-card.featured .price-period { color: rgba(255,255,255,0.6); }
+  .pricing-card.featured .pricing-features li { color: white; }
+  .pricing-card.featured .pricing-features li::before { color: var(--mint); }
+
+  .popular-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+
+  .pricing-card h3 { font-size: 1.4rem; color: var(--forest); margin-bottom: 6px; }
+  .price-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 700; color: var(--forest); line-height: 1; }
+  .price-period { color: var(--text-light); font-size: 0.9rem; }
+
+  .pricing-features { list-style: none; margin: 24px 0; display: flex; flex-direction: column; gap: 10px; }
+  .pricing-features li {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 0.9rem; color: var(--text);
+  }
+  .pricing-features li::before { content: '✓'; color: var(--sage); font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+
+  /* ─── WALLET SECTION ─── */
+  .wallet-section { background: var(--cream); }
+
+  .wallet-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-top: 48px;
+    align-items: center;
+  }
+
+  .wallet-visual {
+    background: var(--forest);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .wallet-visual::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(200,150,62,0.1);
+  }
+
+  .wallet-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    padding: 24px;
+    text-align: left;
+    position: relative;
+    z-index: 1;
+  }
+
+  .wallet-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .wallet-logo { color: var(--gold-light); font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; }
+
+  .wallet-dog-avatar {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    background: rgba(200,150,62,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    border: 2px solid rgba(200,150,62,0.4);
+  }
+
+  .wallet-field label { display: block; font-size: 0.65rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
+  .wallet-field p { color: white; font-size: 0.9rem; font-weight: 600; margin-bottom: 14px; }
+
+  .wallet-qr {
+    width: 64px; height: 64px;
+    background: white;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem;
+    margin-top: 8px;
+  }
+
+  .wallet-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: center;
+  }
+
+  .wallet-btn {
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .wallet-info h3 { font-size: 1.8rem; color: var(--forest); margin-bottom: 16px; }
+  .wallet-info p { color: var(--text-light); font-size: 0.95rem; line-height: 1.7; margin-bottom: 20px; }
+
+  .wallet-feature {
+    display: flex; align-items: flex-start; gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .wallet-feature-icon {
+    width: 40px; height: 40px;
+    background: var(--forest);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .wallet-feature-text h4 { font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--forest); margin-bottom: 3px; }
+  .wallet-feature-text p { font-size: 0.85rem; color: var(--text-light); line-height: 1.5; }
+
+  /* ─── PROVINCE GUIDE ─── */
+  .province-section { }
+
+  .province-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px;
+    margin-top: 40px;
+  }
+
+  .province-card {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .province-card:hover { border-color: var(--forest); box-shadow: var(--shadow); transform: translateY(-2px); }
+  .province-card.active { background: var(--forest); border-color: var(--forest); }
+  .province-card.active h4, .province-card.active p { color: white; }
+  .province-card.active .prov-badge { background: var(--gold); color: white; border-color: transparent; }
+
+  .province-card h4 { font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.92rem; color: var(--forest); margin-bottom: 4px; }
+  .province-card p { font-size: 0.78rem; color: var(--text-light); line-height: 1.4; }
+
+  .prov-badge {
+    display: inline-block;
+    font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    padding: 3px 8px; border-radius: 4px;
+    background: var(--cream); color: var(--forest); border: 1px solid var(--border);
+    margin-bottom: 7px;
+  }
+
+  .province-detail {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-top: 20px;
+    display: none;
+    animation: fadeUp 0.3s ease;
+  }
+  .province-detail.active { display: block; }
+
+  /* ─── VERIFY ─── */
+  .verify-section { background: var(--forest); }
+
+  .verify-box { max-width: 620px; margin: 40px auto 0; text-align: center; }
+
+  .verify-note {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.65);
+    text-align: left;
+    line-height: 1.6;
+  }
+
+  .verify-input-group { display: flex; gap: 12px; }
+
+  .verify-input {
+    flex: 1;
+    padding: 14px 18px;
+    border: 1.5px solid rgba(255,255,255,0.22);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.09);
+    color: white;
+    font-size: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .verify-input::placeholder { color: rgba(255,255,255,0.38); }
+  .verify-input:focus { border-color: var(--gold); }
+
+  .verify-result {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    display: none;
+    text-align: left;
+  }
+  .verify-result.success { background: rgba(127,184,150,0.14); border: 1px solid rgba(127,184,150,0.5); }
+  .verify-result.error { background: rgba(220,80,80,0.14); border: 1px solid rgba(220,80,80,0.4); }
+  .verify-result.pending { background: rgba(200,150,62,0.14); border: 1px solid rgba(200,150,62,0.4); }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials { background: var(--cream); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  .testimonial-card {
+    background: white;
+    border-radius: 14px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    transition: box-shadow 0.2s;
+  }
+  .testimonial-card:hover { box-shadow: var(--shadow); }
+
+  .stars { color: var(--gold); font-size: 1.05rem; margin-bottom: 14px; }
+  .testimonial-card p { color: var(--text); font-size: 0.95rem; line-height: 1.65; margin-bottom: 18px; font-style: italic; }
+
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--forest); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 0.88rem; }
+  .author-name { font-weight: 600; color: var(--forest); font-size: 0.88rem; }
+  .author-loc { color: var(--text-light); font-size: 0.8rem; }
+
+  /* ─── FAQ ─── */
+  .faq-container { max-width: 760px; margin: 40px auto 0; }
+
+  .faq-item { border-bottom: 1px solid var(--border); overflow: hidden; }
+
+  .faq-question {
+    width: 100%;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0;
+    background: none; border: none; cursor: pointer;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 600;
+    color: var(--forest); gap: 16px;
+  }
+
+  .faq-icon {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 1.2rem; color: var(--forest);
+    font-weight: 300; transition: transform 0.3s;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--forest); color: white; }
+
+  .faq-answer {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    color: var(--text-light); font-size: 0.95rem; line-height: 1.72;
+  }
+  .faq-item.open .faq-answer { max-height: 500px; padding-bottom: 22px; }
+
+  /* ─── CONTACT ─── */
+  .contact-section { background: var(--cream); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 48px;
+    margin-top: 48px;
+    align-items: start;
+  }
+
+  .contact-info h3 { font-size: 1.6rem; color: var(--forest); margin-bottom: 16px; }
+  .contact-info p { color: var(--text-light); font-size: 0.95rem; line-height: 1.7; margin-bottom: 28px; }
+
+  .contact-item { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 0.9rem; color: var(--text); }
+  .contact-icon { width: 36px; height: 36px; background: var(--forest); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+
+  .contact-form { background: white; border: 1px solid var(--border); border-radius: 18px; padding: 36px; }
+
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--forest); margin-bottom: 6px; }
+
+  .form-control {
+    width: 100%; padding: 12px 14px;
+    border: 1.5px solid var(--border); border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; color: var(--text);
+    outline: none; transition: border-color 0.2s; background: var(--warm-white);
+  }
+  .form-control:focus { border-color: var(--forest); }
+  textarea.form-control { height: 110px; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* ─── ABOUT / POLICY PAGES ─── */
+  .inner-page { padding: 60px 5%; max-width: 860px; margin: 0 auto; }
+
+  .inner-page h1 { font-size: clamp(2rem, 3vw, 3rem); color: var(--forest); margin-bottom: 12px; }
+  .inner-page .last-updated { color: var(--text-light); font-size: 0.82rem; margin-bottom: 40px; }
+
+  .inner-page h2 {
+    font-size: 1.4rem; color: var(--forest);
+    margin-top: 36px; margin-bottom: 12px;
+    padding-top: 24px; border-top: 1px solid var(--border);
+  }
+  .inner-page h2:first-of-type { border-top: none; margin-top: 0; padding-top: 0; }
+
+  .inner-page p { color: var(--text); font-size: 0.95rem; line-height: 1.8; margin-bottom: 14px; }
+  .inner-page ul { list-style: none; margin-bottom: 14px; }
+  .inner-page ul li { font-size: 0.95rem; color: var(--text); line-height: 1.8; padding-left: 16px; position: relative; }
+  .inner-page ul li::before { content: '•'; position: absolute; left: 0; color: var(--sage); font-weight: 700; }
+
+  .policy-box {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--sage);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    margin-bottom: 32px;
+    padding: 0;
+    transition: color 0.2s;
+  }
+  .back-btn:hover { color: var(--forest); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.8);
+    padding: 56px 5% 28px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.5); margin-top: 14px; }
+
+  .footer-col h4 {
+    font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.07em;
+    color: rgba(255,255,255,0.45); margin-bottom: 16px;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a, .footer-col button {
+    color: rgba(255,255,255,0.72);
+    text-decoration: none; font-size: 0.88rem;
+    transition: color 0.2s; background: none; border: none;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    padding: 0;
+  }
+  .footer-col a:hover, .footer-col button:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.09);
+    padding-top: 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px;
+  }
+  .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--forest); color: white;
+    padding: 14px 22px; border-radius: 10px;
+    font-size: 0.9rem; box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    z-index: 9999; display: none;
+    animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn {
+    from { transform: translateX(110px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width: 960px) {
+    .hero-visual { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .wallet-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+
+  @media(max-width: 640px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .pricing-card.featured { transform: none; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .trust-bar { gap: 18px; }
+    .hero-stats { gap: 24px; }
+    .verify-input-group { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav>
+  <a class="nav-logo" onclick="showPage('home')">🐾 PawCertify<span>.ca</span></a>
+  <ul class="nav-links">
+    <li><a onclick="scrollTo_('#certificates')">Certificates</a></li>
+    <li><a onclick="scrollTo_('#how-it-works')">How It Works</a></li>
+    <li><a onclick="scrollTo_('#pricing')">Pricing</a></li>
+    <li><a onclick="scrollTo_('#province-guide')">Your Rights</a></li>
+    <li><a onclick="scrollTo_('#verify')">Verify</a></li>
+    <li><a onclick="showPage('about')">About</a></li>
+    <li><a onclick="scrollTo_('#get-certified')" class="nav-cta">Get Certified →</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="scrollTo_('#certificates');toggleMenu()">Certificates</a>
+  <a onclick="scrollTo_('#how-it-works');toggleMenu()">How It Works</a>
+  <a onclick="scrollTo_('#pricing');toggleMenu()">Pricing</a>
+  <a onclick="scrollTo_('#province-guide');toggleMenu()">Your Rights</a>
+  <a onclick="scrollTo_('#verify');toggleMenu()">Verify a Dog</a>
+  <button onclick="showPage('about');toggleMenu()">About Us</button>
+  <button onclick="showPage('privacy');toggleMenu()">Privacy Policy</button>
+  <button onclick="showPage('refund');toggleMenu()">Refund Policy</button>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!--              HOME PAGE                   -->
+<!-- ════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-badge">🍁 Canada's #1 Private Service Dog Registry</div>
+      <h1>Give Your <em>Service Dog</em> the Recognition It Deserves</h1>
+      <p>Instant digital certificates, QR-verified ID cards, and Apple & Google Wallet passes — trusted by thousands of Canadian handlers from coast to coast.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="scrollTo_('#get-certified')">Get Certified Today</button>
+        <button class="btn-secondary" onclick="scrollTo_('#quiz')">Do I Qualify? →</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">12,000+</span><span class="stat-label">Dogs Registered</span></div>
+        <div class="stat"><span class="stat-num">10</span><span class="stat-label">Provinces Covered</span></div>
+        <div class="stat"><span class="stat-num">4.9★</span><span class="stat-label">Customer Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">🐕</div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item"><span>⚡</span> Instant Digital Delivery</div>
+    <div class="trust-item"><span>📱</span> Apple & Google Wallet</div>
+    <div class="trust-item"><span>🔍</span> QR Verification System</div>
+    <div class="trust-item"><span>♾️</span> Lifetime Validity</div>
+    <div class="trust-item"><span>🇨🇦</span> All Provinces Covered</div>
+  </div>
+
+  <!-- CERTIFICATE TYPES -->
+  <section class="cert-section" id="certificates">
+    <div class="section-tag">Our Certificates</div>
+    <h2 class="section-title">Recognition for Every Support Animal</h2>
+    <p class="section-sub">Whether your dog assists with a disability, provides emotional support, or volunteers in facilities — we have the right certificate for you.</p>
+    <div class="cert-grid">
+
+      <div class="cert-card fade-in">
+        <div class="cert-icon">🐕‍🦺</div>
+        <h3>Service Dog Certificate</h3>
+        <p>For dogs trained to assist their handler with a disability. Our most comprehensive certificate — widely recognized by businesses, landlords, and transit providers.</p>
+        <ul class="cert-features">
+          <li>Instant PDF certificate + ID card</li>
+          <li>QR-verified registration number</li>
+          <li>Apple & Google Wallet pass</li>
+          <li>Public access documentation support</li>
+          <li>Housing & travel documentation aid</li>
+        </ul>
+        <div class="cert-price">From <span>$49</span> CAD</div>
+        <button class="btn-primary" onclick="scrollTo_('#get-certified')">Register Your Dog</button>
+      </div>
+
+      <div class="cert-card fade-in">
+        <div class="cert-icon">🤗</div>
+        <h3>Emotional Support Animal Certificate</h3>
+        <p>For animals providing therapeutic companionship. A professional-looking certificate that helps communicate your animal's role to landlords and housing providers.</p>
+        <ul class="cert-features">
+          <li>Instant PDF certificate + ID card</li>
+          <li>Housing accommodation support</li>
+          <li>QR-verified registration number</li>
+          <li>Landlord communication guide included</li>
+          <li>Province rights summary included</li>
+        </ul>
+        <div class="cert-price">From <span>$39</span> CAD</div>
+        <button class="btn-primary" onclick="scrollTo_('#get-certified')">Register Your ESA</button>
+      </div>
+
+      <div class="cert-card fade-in">
+        <div class="cert-icon">🏥</div>
+        <h3>Therapy Dog Certificate</h3>
+        <p>For dogs that volunteer in hospitals, schools, and care facilities to bring comfort to others. Present a professional credential during your volunteer visits.</p>
+        <ul class="cert-features">
+          <li>Instant PDF certificate + ID card</li>
+          <li>Professional facility-ready design</li>
+          <li>QR-verified registration number</li>
+          <li>Handler & dog identification card</li>
+          <li>Facility coordinator letter template</li>
+        </ul>
+        <div class="cert-price">From <span>$39</span> CAD</div>
+        <button class="btn-primary" onclick="scrollTo_('#get-certified')">Register Your Dog</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works">
+    <div class="section-tag">Simple & Fast</div>
+    <h2 class="section-title">Certified in Under 5 Minutes</h2>
+    <p class="section-sub">Our streamlined online process gets your service dog recognized quickly — no paperwork, no waiting rooms, no hassle.</p>
+    <div class="steps-grid">
+      <div class="step-card fade-in">
+        <div class="step-num">1</div>
+        <h3>Take the Quiz</h3>
+        <p>Answer a few quick questions to find the right certificate type for your specific situation and needs.</p>
+      </div>
+      <div class="step-card fade-in">
+        <div class="step-num">2</div>
+        <h3>Choose Your Package</h3>
+        <p>Select from our Basic, Complete, or Premium package — each includes your personalized certificate and ID card.</p>
+      </div>
+      <div class="step-card fade-in">
+        <div class="step-num">3</div>
+        <h3>Enter Your Details</h3>
+        <p>Provide your name, your dog's name and photo. Every certificate is uniquely personalized and registered in our system.</p>
+      </div>
+      <div class="step-card fade-in">
+        <div class="step-num">4</div>
+        <h3>Download Instantly</h3>
+        <p>Get your certificate, ID card, and Apple/Google Wallet pass in seconds — ready to use right away, anywhere.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALIFICATION QUIZ -->
+  <section class="quiz-section" id="quiz">
+    <div style="text-align:center;">
+      <div class="section-tag" style="color:var(--mint);">Free Qualification Check</div>
+      <h2 class="section-title" style="color:white;">Which Certificate Is Right for You?</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.7); margin:0 auto 0;">Take our free 60-second quiz and we'll tell you exactly what you need.</p>
+    </div>
+    <div class="quiz-container">
+      <div class="quiz-progress">
+        <div class="progress-dot active" id="dot1"></div>
+        <div class="progress-dot" id="dot2"></div>
+        <div class="progress-dot" id="dot3"></div>
+        <div class="progress-dot" id="dot4"></div>
+      </div>
+
+      <div class="quiz-step active" id="q1">
+        <div class="quiz-question">What best describes your situation?</div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="nextQ(2,this,'has_disability')">I have a physical, mental, or emotional disability and my dog helps me</button>
+          <button class="quiz-option" onclick="nextQ(2,this,'therapy_volunteer')">My dog volunteers to comfort others (hospitals, schools, nursing homes)</button>
+          <button class="quiz-option" onclick="nextQ(2,this,'unsure')">I'm not sure yet / I need guidance</button>
+        </div>
+      </div>
+
+      <div class="quiz-step" id="q2">
+        <div class="quiz-question">How does your dog assist you?</div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="nextQ(3,this,'tasks')">Performs specific tasks (alerts, guides, retrieves, calms anxiety attacks)</button>
+          <button class="quiz-option" onclick="nextQ(3,this,'comfort')">Provides companionship and emotional comfort</button>
+          <button class="quiz-option" onclick="nextQ(3,this,'volunteer')">Comforts and brings joy to people at facilities</button>
+        </div>
+      </div>
+
+      <div class="quiz-step" id="q3">
+        <div class="quiz-question">What is your primary goal for certification?</div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="nextQ(4,this,'access')">Public access — stores, restaurants, transit, hotels</button>
+          <button class="quiz-option" onclick="nextQ(4,this,'housing')">Housing — landlord, rental application, condo board</button>
+          <button class="quiz-option" onclick="nextQ(4,this,'travel')">Air or train travel documentation</button>
+          <button class="quiz-option" onclick="nextQ(4,this,'volunteer_goal')">Volunteer identification for facility visits</button>
+        </div>
+      </div>
+
+      <div class="quiz-step" id="q4">
+        <div class="quiz-question">How well-behaved is your dog in public settings?</div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="showResult(this,'great')">Excellent — calm, responsive, and well-controlled</button>
+          <button class="quiz-option" onclick="showResult(this,'good')">Good — mostly well-behaved with minor distractions</button>
+          <button class="quiz-option" onclick="showResult(this,'training')">Still working on public access training</button>
+        </div>
+      </div>
+
+      <div class="quiz-step" id="qresult">
+        <div class="quiz-result">
+          <div style="font-size:3rem; margin-bottom:14px;">🎉</div>
+          <h3 id="result-title">Great news — your dog qualifies!</h3>
+          <p id="result-desc">We recommend a <strong>Service Dog Certificate</strong>. This gives you the best documentation for public access, housing requests, and travel across all Canadian provinces.</p>
+          <button class="btn-primary" onclick="scrollTo_('#get-certified')">Get My Certificate Now →</button>
+          <div style="margin-top:14px;">
+            <button onclick="resetQuiz()" style="background:none;border:none;color:rgba(255,255,255,0.5);cursor:pointer;font-size:0.82rem;text-decoration:underline;font-family:'DM Sans',sans-serif;">Start over</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="section-tag">Transparent Pricing</div>
+    <h2 class="section-title" id="get-certified">Choose Your Package</h2>
+    <p class="section-sub">All packages include instant digital delivery. No hidden fees. Lifetime document access.</p>
+    <div class="pricing-grid">
+
+      <div class="pricing-card fade-in">
+        <h3>Basic</h3>
+        <div class="price-num">$39<span class="price-period"> CAD</span></div>
+        <p style="font-size:0.85rem; color:var(--text-light); margin-top:6px; margin-bottom:0;">Everything you need to get started</p>
+        <ul class="pricing-features">
+          <li>Personalized digital certificate (PDF)</li>
+          <li>Wallet-size ID card (PDF)</li>
+          <li>Unique QR-verified registration number</li>
+          <li>Online verification lookup</li>
+          <li>Province-specific rights guide</li>
+          <li>Lifetime document access</li>
+        </ul>
+        <button class="btn-outline-dark" style="width:100%; text-align:center;">Get Basic</button>
+      </div>
+
+      <div class="pricing-card featured fade-in">
+        <div class="popular-tag">Most Popular</div>
+        <h3>Complete</h3>
+        <div class="price-num">$79<span class="price-period"> CAD</span></div>
+        <p style="font-size:0.85rem; color:rgba(255,255,255,0.6); margin-top:6px; margin-bottom:0;">Full documentation suite for every situation</p>
+        <ul class="pricing-features">
+          <li>Everything in Basic</li>
+          <li>Apple Wallet & Google Wallet pass</li>
+          <li>Handler letter template (housing & travel)</li>
+          <li>Priority email support</li>
+          <li>Instant re-download anytime</li>
+        </ul>
+        <button class="btn-primary" style="width:100%; text-align:center; margin-top:6px;">Get Complete</button>
+      </div>
+
+      <div class="pricing-card fade-in">
+        <h3>Premium</h3>
+        <div class="price-num">$149<span class="price-period"> CAD</span></div>
+        <p style="font-size:0.85rem; color:var(--text-light); margin-top:6px; margin-bottom:0;">Physical kit shipped Canada-wide</p>
+        <ul class="pricing-features">
+          <li>Everything in Complete</li>
+          <li>Printed laminated photo ID card</li>
+          <li>Metal collar tag (engraved)</li>
+          <li>Service dog vest (choice of size & colour)</li>
+          <li>Embroidered patches included</li>
+          <li>Shipped via Canada Post</li>
+        </ul>
+        <button class="btn-outline-dark" style="width:100%; text-align:center;">Get Premium</button>
+      </div>
+
+    </div>
+    <p style="text-align:center; margin-top:24px; font-size:0.85rem; color:var(--text-light);">🇨🇦 All prices in Canadian dollars &nbsp;·&nbsp; Secure checkout &nbsp;·&nbsp; Instant delivery</p>
+  </section>
+
+  <!-- APPLE / GOOGLE WALLET -->
+  <section class="wallet-section" id="wallet">
+    <div class="section-tag">Always On You</div>
+    <h2 class="section-title">Your Certificate, Right in Your Phone</h2>
+    <div class="wallet-grid">
+      <div class="wallet-info">
+        <p>With our Complete and Premium packages, your service dog certificate is added directly to Apple Wallet or Google Wallet — so it's always with you, even without internet access.</p>
+
+        <div class="wallet-feature">
+          <div class="wallet-feature-icon">📱</div>
+          <div class="wallet-feature-text">
+            <h4>Works Offline</h4>
+            <p>Your pass is stored locally on your phone. Show it anywhere — on the subway, at a store, in a hotel lobby — no signal needed.</p>
+          </div>
+        </div>
+        <div class="wallet-feature">
+          <div class="wallet-feature-icon">🔍</div>
+          <div class="wallet-feature-text">
+            <h4>Scannable QR Code</h4>
+            <p>Every pass includes a live QR code. Anyone can scan it to instantly verify your dog's registration in our public database.</p>
+          </div>
+        </div>
+        <div class="wallet-feature">
+          <div class="wallet-feature-icon">🔔</div>
+          <div class="wallet-feature-text">
+            <h4>Auto-Updated</h4>
+            <p>If any details change, your wallet pass updates automatically — you never need to re-download or reprint.</p>
+          </div>
+        </div>
+        <div class="wallet-feature">
+          <div class="wallet-feature-icon">🖼️</div>
+          <div class="wallet-feature-text">
+            <h4>Your Dog's Photo Included</h4>
+            <p>The pass displays your dog's photo, name, registration number, and certificate type — everything needed at a glance.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="wallet-visual">
+        <div class="wallet-card">
+          <div class="wallet-card-header">
+            <div class="wallet-logo">🐾 PawCertify.ca</div>
+            <div class="wallet-dog-avatar">🐕</div>
+          </div>
+          <div class="wallet-field">
+            <label>Dog Name</label>
+            <p>Buddy</p>
+          </div>
+          <div class="wallet-field">
+            <label>Certificate Type</label>
+            <p>Service Dog</p>
+          </div>
+          <div class="wallet-field">
+            <label>Registration No.</label>
+            <p>PC-2024-07841</p>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+            <div class="wallet-field" style="margin:0;">
+              <label>Status</label>
+              <p style="color:var(--mint);">✓ Active & Verified</p>
+            </div>
+            <div class="wallet-qr">▦</div>
+          </div>
+        </div>
+        <div class="wallet-buttons">
+          <button class="wallet-btn">🍎 Add to Apple Wallet</button>
+          <button class="wallet-btn">🤖 Add to Google Wallet</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROVINCE GUIDE -->
+  <section id="province-guide">
+    <div class="section-tag">Know Your Rights</div>
+    <h2 class="section-title">Service Dog Access by Province</h2>
+    <p class="section-sub">Every PawCertify certificate comes with a provincial rights guide. Click your province below to learn what protections apply to you.</p>
+    <div class="province-grid" id="provinceGrid">
+      <div class="province-card" onclick="showProvince('ON',this)">
+        <div class="prov-badge">Broadest Access</div>
+        <h4>🏙️ Ontario</h4>
+        <p>AODA protections — strongest province for service animal access.</p>
+      </div>
+      <div class="province-card" onclick="showProvince('BC',this)">
+        <div class="prov-badge">Voluntary Certification</div>
+        <h4>🏔️ British Columbia</h4>
+        <p>Guide Dog & Service Dog Act with optional public access test.</p>
+      </div>
+      <div class="province-card" onclick="showProvince('AB',this)">
+        <div class="prov-badge">Voluntary Certification</div>
+        <h4>🌾 Alberta</h4>
+        <p>Dedicated Service Dog Act with strong handler protections.</p>
+      </div>
+      <div class="province-card" onclick="showProvince('NS',this)">
+        <div class="prov-badge">Voluntary Certification</div>
+        <h4>⚓ Nova Scotia</h4>
+        <p>Biennial optional public access test available.</p>
+      </div>
+      <div class="province-card" onclick="showProvince('QC',this)">
+        <div class="prov-badge">Visual Marker</div>
+        <h4>⚜️ Quebec</h4>
+        <p>Charter of Human Rights and Freedoms protections apply.</p>
+      </div>
+      <div class="province-card" onclick="showProvince('MB',this)">
+        <div class="prov-badge">Human Rights Code</div>
+        <h4>🌻 Manitoba</h4>
+        <p>Broad Human Rights Code provides strong handler access rights.</p>
+      </div>
+      <div class="province-card" onclick="showProvince('SK',this)">
+        <div class="prov-badge">Human Rights Code</div>
+        <h4>🌾 Saskatchewan</h4>
+        <p>Human Rights Code — any animal can be a service animal.</p>
+      </div>
+      <div class="province-card" onclick="showProvince('NB',this)">
+        <div class="prov-badge">Human Rights Code</div>
+        <h4>🌊 New Brunswick</h4>
+        <p>NB Human Rights Act protects service animal handlers.</p>
+      </div>
+      <div class="province-card" onclick="showProvince('NL',this)">
+        <div class="prov-badge">Service Dog Act</div>
+        <h4>🐟 Newfoundland</h4>
+        <p>Dedicated Service Dog Act with specific legal protections.</p>
+      </div>
+      <div class="province-card" onclick="showProvince('PE',this)">
+        <div class="prov-badge">Human Rights Code</div>
+        <h4>🦞 PEI</h4>
+        <p>PEI Human Rights Act protects service animal handlers.</p>
+      </div>
+    </div>
+    <div class="province-detail" id="provinceDetail">
+      <h3 id="prov-name" style="font-size:1.5rem; color:var(--forest); margin-bottom:14px;"></h3>
+      <div id="prov-content"></div>
+      <p style="margin-top:18px; padding-top:16px; border-top:1px solid var(--border); font-size:0.82rem; color:var(--text-light);">Your PawCertify certificate includes a detailed rights guide specific to your province.</p>
+    </div>
+  </section>
+
+  <!-- VERIFICATION TOOL -->
+  <section class="verify-section" id="verify">
+    <div style="text-align:center;">
+      <div class="section-tag" style="color:var(--mint);">Public Registry</div>
+      <h2 class="section-title" style="color:white;">Verify a Service Dog Registration</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.7); margin:0 auto 0;">Businesses, landlords, and staff can instantly confirm any dog registered with PawCertify. Enter the registration number found on the certificate or scan the QR code.</p>
+    </div>
+    <div class="verify-box">
+      <div class="verify-note">
+        <strong style="color:rgba(255,255,255,0.85);">ℹ️ For verification staff:</strong> Every PawCertify certificate displays a unique registration number (format: PC-XXXX-XXXXX) and a QR code. Enter the number below or scan the QR code with your phone camera to verify instantly.
+      </div>
+      <div class="verify-input-group">
+        <input type="text" class="verify-input" id="verifyInput" placeholder="e.g. PC-2024-07841" maxlength="20">
+        <button class="btn-primary" onclick="verifyDog()">Verify →</button>
+      </div>
+      <div class="verify-result" id="verifyResult">
+        <div id="verifyContent"></div>
+      </div>
+      <p style="color:rgba(255,255,255,0.35); font-size:0.78rem; margin-top:12px;">Try demo: enter <strong style="color:rgba(255,255,255,0.5);">PC-2024-07841</strong> to see a live verification result</p>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="reviews">
+    <div class="section-tag">Real Stories</div>
+    <h2 class="section-title">Trusted by Handlers Across Canada</h2>
+    <p class="section-sub">Thousands of Canadians have used PawCertify to make daily life smoother — here's what some of them have to say.</p>
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"My landlord was pushing back about allowing my service dog. I showed him my PawCertify certificate and the included rights guide and the issue was resolved that same afternoon. Absolutely worth it."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SB</div>
+          <div>
+            <div class="author-name">Sarah B.</div>
+            <div class="author-loc">Toronto, Ontario</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"The process took under 10 minutes. I had the certificate on my Apple Wallet the same afternoon. Staff at my grocery store haven't questioned my dog once since — total peace of mind."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MK</div>
+          <div>
+            <div class="author-name">Michael K.</div>
+            <div class="author-loc">Vancouver, BC</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"Flying with Rufus used to be stressful. With my PawCertify documentation, check-in was completely smooth. The airline staff immediately understood and we were treated with total respect."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">LT</div>
+          <div>
+            <div class="author-name">Linda T.</div>
+            <div class="author-loc">Calgary, Alberta</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"I use my dog for PTSD support and having a professional-looking certificate has changed how people treat me when I'm out. No more awkward questions. I feel validated and respected."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">RC</div>
+          <div>
+            <div class="author-name">Robert C.</div>
+            <div class="author-loc">Halifax, Nova Scotia</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"Customer support helped me choose the right certificate for Quebec's specific requirements. The bilingual team was so patient and knowledgeable. Excellent experience from start to finish."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AG</div>
+          <div>
+            <div class="author-name">André G.</div>
+            <div class="author-loc">Montréal, Québec</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"The qualification quiz guided me to exactly the right product. The whole experience was so easy, even for someone who isn't very tech-savvy. My certificate looks incredibly professional."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JM</div>
+          <div>
+            <div class="author-name">Janet M.</div>
+            <div class="author-loc">Winnipeg, Manitoba</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="section-tag">Common Questions</div>
+    <h2 class="section-title">Everything You Need to Know</h2>
+    <div class="faq-container">
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          What are the benefits of having a PawCertify certificate?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">A PawCertify certificate gives you professional, verifiable identification for your service dog — reducing questions, confrontations, and awkward moments in daily life. Landlords, store managers, hotel staff, and transit operators respond far more positively when you can present a formal certificate with a registration number they can verify on the spot. It's the difference between explaining yourself every time and simply showing a credential that speaks for itself. Many of our customers tell us it's reduced their daily stress significantly.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          How does a certificate help with housing?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">When approaching a landlord or property manager about bringing your service animal into a "no pets" building, a professional certificate dramatically improves your outcome. It signals that you've gone through a registration process, that your dog is on a verifiable database, and that you're taking your dog's role seriously. Many of our customers report that showing their PawCertify certificate — alongside a note from their healthcare provider — resolved housing situations that would otherwise have required formal human rights complaints. We also include a landlord communication letter template with every certificate.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          How does a certificate help with air travel?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">Airlines regulated by the Canadian Transportation Agency (CTA) may request written proof of training before allowing service dogs in the cabin. Our certificate, combined with the handler letter included in the Complete and Premium packages, provides this documentation in a clear, professional format. We recommend contacting your airline at least 48 hours before your flight to confirm their specific requirements and submit your PawCertify documents in advance. Our customers regularly report smooth, hassle-free travel experiences after using our documentation.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          What exactly is included in my certificate package?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">Every Basic package includes a personalized PDF certificate (featuring your name, your dog's name, breed, photo, and a unique QR-verified registration number), a wallet-size ID card, and a province-specific rights guide. The Complete package adds Apple Wallet and Google Wallet passes, a handler letter template, and priority support. The Premium package adds a physically printed laminated ID card, engraved metal collar tag, and a service dog vest — all shipped to your door via Canada Post.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          How quickly will I receive my documents?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">Digital certificates are delivered instantly — typically within 5 minutes of completing your purchase. You'll receive a download link by email and can also access your documents anytime through your account portal. Apple and Google Wallet passes are generated in the same timeframe. Physical Premium items are dispatched within 1–2 business days and shipped Canada-wide via Canada Post, with delivery typically taking 3–7 business days.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          Does my dog need professional training to qualify?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">In most Canadian provinces, a person with a disability has the full right to train their own service dog — professional training is not legally required. Our certificate supports both owner-trained and professionally trained dogs alike. What matters is that your dog is trained to assist with your disability and behaves appropriately in public. If you're unsure whether your dog is ready, take our free qualification quiz — it takes under 60 seconds and helps you understand exactly where you stand.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          How does the QR verification system work?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">Every certificate includes a unique registration number and a QR code. When scanned with any phone camera or entered on our Verify page, it instantly displays your dog's name, certificate type, registration date, and active status in our database. This means any business, landlord, or transit staff can confirm your dog's registration in seconds — no phone calls, no paperwork, no delays. The verification page is publicly accessible at pawcertify.ca/verify and works 24/7.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          What if I have an issue with my certificate?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">We want every customer to be completely satisfied. If there's any issue with your certificate — a typo, incorrect detail, or anything else — simply reach out to our support team and we'll resolve it promptly. For concerns about your purchase, please contact us directly at support@pawcertify.ca. Please note that because certificates are personalized and generated immediately upon purchase, we handle all situations on a case-by-case basis to find the best resolution for you.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="section-tag">We're Here for You</div>
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Questions? Our team responds within hours.</h3>
+        <p>Whether you need help choosing the right package, have questions about your province's laws, or need assistance with your certificate — we're here to help.</p>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <div style="font-weight:600;">Email Support</div>
+            <div>hello@pawcertify.ca</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div>
+            <div style="font-weight:600;">Live Chat</div>
+            <div>Available on this website — bottom right corner</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⏱️</div>
+          <div>
+            <div style="font-weight:600;">Response Time</div>
+            <div>Typically within 2–4 hours (Mon–Fri)</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🇨🇦</div>
+          <div>
+            <div style="font-weight:600;">Service Area</div>
+            <div>All 10 provinces + 3 territories</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3 style="font-size:1.4rem; color:var(--forest); margin-bottom:20px;">Send a Message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" class="form-control" placeholder="Jane">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" class="form-control" placeholder="Doe">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" class="form-control" placeholder="jane@email.com">
+        </div>
+        <div class="form-group">
+          <label>Province</label>
+          <select class="form-control">
+            <option value="">Select your province...</option>
+            <option>Ontario</option>
+            <option>British Columbia</option>
+            <option>Alberta</option>
+            <option>Quebec</option>
+            <option>Manitoba</option>
+            <option>Saskatchewan</option>
+            <option>Nova Scotia</option>
+            <option>New Brunswick</option>
+            <option>Newfoundland & Labrador</option>
+            <option>Prince Edward Island</option>
+            <option>Yukon</option>
+            <option>Northwest Territories</option>
+            <option>Nunavut</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>How can we help?</label>
+          <textarea class="form-control" placeholder="Tell us about your situation..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="submitForm()">Send Message →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="nav-logo" onclick="showPage('home')" style="display:inline-flex; margin-bottom:4px;">🐾 PawCertify<span>.ca</span></a>
+        <p>Canada's trusted private service dog identification registry. Helping handlers navigate daily life with confidence since 2024.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Certificates</h4>
+        <ul>
+          <li><a onclick="scrollTo_('#certificates')">Service Dog</a></li>
+          <li><a onclick="scrollTo_('#certificates')">Emotional Support Animal</a></li>
+          <li><a onclick="scrollTo_('#certificates')">Therapy Dog</a></li>
+          <li><a onclick="scrollTo_('#pricing')">Pricing</a></li>
+          <li><a onclick="scrollTo_('#verify')">Verify a Dog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a onclick="scrollTo_('#province-guide')">Provincial Rights Guide</a></li>
+          <li><a onclick="scrollTo_('#faq')">FAQ</a></li>
+          <li><a onclick="scrollTo_('#quiz')">Qualification Quiz</a></li>
+          <li><a onclick="scrollTo_('#wallet')">Mobile Wallet</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><button onclick="showPage('about')">About PawCertify</button></li>
+          <li><a onclick="scrollTo_('#contact')">Contact Us</a></li>
+          <li><button onclick="showPage('privacy')">Privacy Policy</button></li>
+          <li><button onclick="showPage('refund')">Refund Policy</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 PawCertify Canada. All rights reserved. &nbsp;·&nbsp; All prices in CAD</p>
+      <p style="font-size:0.78rem; color:rgba(255,255,255,0.28);">Private certification service. Not affiliated with any government agency.</p>
+    </div>
+  </footer>
+
+</div><!-- end page-home -->
+
+
+<!-- ════════════════════════════════════════ -->
+<!--              ABOUT PAGE                  -->
+<!-- ════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <nav style="position:relative; border-bottom:1px solid var(--border);"><!-- nav repeated via JS --></nav>
+  <div class="inner-page">
+    <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
+    <h1>About PawCertify Canada</h1>
+    <p class="last-updated">Canada's Private Service Dog Identification Registry</p>
+
+    <h2>Our Mission</h2>
+    <p>PawCertify Canada was founded with one goal: to make life easier for Canadians who rely on service animals every day. We understand that navigating the world with a service dog — facing questions from landlords, store staff, transit workers, and hotel receptionists — can be exhausting and sometimes humiliating.</p>
+    <p>Our certificates give handlers a professional, verifiable credential that reduces friction, builds trust, and lets you focus on living your life — not explaining your rights at every door.</p>
+
+    <h2>What We Do</h2>
+    <p>We operate a private service dog identification registry. When you register your dog with PawCertify, we create a personalized certificate, ID card, and QR-verified registration entry in our database. Businesses, landlords, and transit staff can verify this registration instantly at pawcertify.ca/verify or by scanning the QR code on your certificate.</p>
+    <p>We also provide province-specific rights guides with every certificate, so our customers understand the legal landscape in their specific province — and can advocate for themselves confidently.</p>
+
+    <h2>Legal Disclaimer</h2>
+    <div class="policy-box">
+      <strong>PawCertify Canada is a private company and is not affiliated with the Government of Canada, any provincial or territorial government, or any regulatory body.</strong> The certificates, ID cards, and documents we issue are private identification documents — they are not government-issued or government-endorsed credentials.
+    </div>
+    <p>There is no official federal government registry or certification program for service dogs in Canada. Three provinces (BC, Alberta, Nova Scotia) offer optional voluntary public access tests — these are entirely separate from what PawCertify provides.</p>
+    <p>Acceptance of our documentation is at the discretion of individual businesses, landlords, and service providers. While our certificates are designed to facilitate access and reduce disputes, they do not override provincial Human Rights Codes or create legal obligations that would not otherwise exist.</p>
+    <p>For legally binding guidance specific to your situation, we recommend consulting a qualified Canadian human rights lawyer or contacting your provincial Human Rights Commission.</p>
+
+    <h2>Our Values</h2>
+    <ul>
+      <li><strong>Transparency:</strong> We are always clear that we are a private registry, not a government body.</li>
+      <li><strong>Accessibility:</strong> Our website is designed to WCAG 2.1 AA standards to serve our community.</li>
+      <li><strong>Privacy:</strong> We collect only what we need and never sell customer data.</li>
+      <li><strong>Support:</strong> Real people answer your questions — we're not just a checkout page.</li>
+    </ul>
+
+    <h2>Contact Us</h2>
+    <p>For questions about our service, email us at <strong>hello@pawcertify.ca</strong> or use the contact form on our homepage. We respond to all inquiries within 2–4 hours on business days.</p>
+  </div>
+  <footer style="background:var(--charcoal); padding:24px 5%; text-align:center;">
+    <p style="font-size:0.82rem; color:rgba(255,255,255,0.4);">© 2024 PawCertify Canada · <button onclick="showPage('home')" style="background:none;border:none;color:rgba(255,255,255,0.5);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.82rem; text-decoration:underline;">Back to Home</button></p>
+  </footer>
+</div>
+
+
+<!-- ════════════════════════════════════════ -->
+<!--            PRIVACY POLICY PAGE           -->
+<!-- ════════════════════════════════════════ -->
+<div class="page" id="page-privacy">
+  <div class="inner-page">
+    <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
+    <h1>Privacy Policy</h1>
+    <p class="last-updated">Last updated: January 1, 2025 &nbsp;·&nbsp; Effective: January 1, 2025</p>
+
+    <div class="policy-box">
+      PawCertify Canada ("we," "us," or "our") is committed to protecting your personal information in accordance with Canada's <em>Personal Information Protection and Electronic Documents Act (PIPEDA)</em> and applicable provincial privacy laws. This policy explains how we collect, use, disclose, and safeguard your information.
+    </div>
+
+    <h2>1. Information We Collect</h2>
+    <p>We collect only the information necessary to provide our certificate registration services:</p>
+    <ul>
+      <li><strong>Identity information:</strong> Your full name, email address, and province of residence.</li>
+      <li><strong>Animal information:</strong> Your dog's name, breed, and optional photo (used to personalize your certificate).</li>
+      <li><strong>Payment information:</strong> Processed securely by our payment processor (Stripe). We do not store your credit card number, CVV, or full payment details on our servers.</li>
+      <li><strong>Technical data:</strong> IP address, browser type, device type, and pages visited — collected automatically via cookies and analytics tools.</li>
+      <li><strong>Communications:</strong> Any messages or emails you send to our support team.</li>
+    </ul>
+
+    <h2>2. How We Use Your Information</h2>
+    <p>We use your personal information solely for the following purposes:</p>
+    <ul>
+      <li>To generate and deliver your personalized certificate and ID card.</li>
+      <li>To create and maintain your entry in our verification database.</li>
+      <li>To process your payment and send order confirmations.</li>
+      <li>To respond to your support requests and inquiries.</li>
+      <li>To send transactional emails related to your order (never unsolicited marketing without consent).</li>
+      <li>To improve our website and services through aggregated, anonymized analytics.</li>
+    </ul>
+
+    <h2>3. The Verification Database</h2>
+    <p>Your registration number, dog's name, certificate type, and registration status are stored in our publicly-accessible verification database. This is an intentional and essential part of the service — it allows businesses and landlords to confirm your dog's registration.</p>
+    <p>Your personal contact information (email, mailing address) is <strong>never</strong> displayed in public verification results. Only your dog's name, certificate type, and registration status are shown.</p>
+
+    <h2>4. Information Sharing and Disclosure</h2>
+    <p>We do not sell, rent, or trade your personal information to any third party. We may share limited information only in these circumstances:</p>
+    <ul>
+      <li><strong>Service providers:</strong> Trusted third-party vendors who help us operate our service (e.g., Stripe for payments, email delivery providers, hosting services). These parties are contractually obligated to protect your data and may not use it for their own purposes.</li>
+      <li><strong>Legal requirements:</strong> If required by law, court order, or government authority under applicable Canadian law, we may disclose information as legally required.</li>
+      <li><strong>Business transfer:</strong> In the event of a merger, acquisition, or sale of assets, your data may be transferred to the successor entity, subject to the same privacy protections.</li>
+    </ul>
+
+    <h2>5. Data Retention</h2>
+    <p>We retain your personal information for as long as your account is active and for a reasonable period thereafter to fulfill legal and business obligations. Your dog's registration entry remains in our verification database for as long as you hold an active registration. You may request deletion of your personal data at any time (see Section 7).</p>
+
+    <h2>6. Cookies and Analytics</h2>
+    <p>We use cookies and similar technologies to improve your experience on our website. These include:</p>
+    <ul>
+      <li><strong>Essential cookies:</strong> Required for the website to function (e.g., session management, checkout).</li>
+      <li><strong>Analytics cookies:</strong> We use Google Analytics (or similar) to understand how visitors use our website. This data is aggregated and anonymized.</li>
+      <li><strong>Marketing cookies:</strong> Only placed if you have explicitly consented via our cookie banner.</li>
+    </ul>
+    <p>You can disable cookies through your browser settings at any time. Disabling essential cookies may affect website functionality.</p>
+
+    <h2>7. Your Rights Under PIPEDA</h2>
+    <p>As a Canadian resident, you have the right to:</p>
+    <ul>
+      <li><strong>Access:</strong> Request a copy of the personal information we hold about you.</li>
+      <li><strong>Correction:</strong> Request that inaccurate or incomplete information be corrected.</li>
+      <li><strong>Withdrawal of consent:</strong> Withdraw consent to non-essential data processing at any time.</li>
+      <li><strong>Deletion:</strong> Request deletion of your personal data, subject to our legal retention obligations.</li>
+      <li><strong>Complaint:</strong> File a complaint with the Office of the Privacy Commissioner of Canada (OPC) at priv.gc.ca if you believe your privacy rights have been violated.</li>
+    </ul>
+    <p>To exercise any of these rights, contact us at <strong>privacy@pawcertify.ca</strong>. We will respond within 30 days.</p>
+
+    <h2>8. Data Security</h2>
+    <p>We implement industry-standard security measures to protect your information, including SSL/TLS encryption for all data in transit, secure cloud hosting with access controls, and regular security reviews. However, no system is 100% secure — if you believe your account has been compromised, contact us immediately.</p>
+
+    <h2>9. Children's Privacy</h2>
+    <p>Our services are not directed to individuals under the age of 18. We do not knowingly collect personal information from minors. If you believe a minor has submitted information to us, contact us and we will delete it promptly.</p>
+
+    <h2>10. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. When we do, we will update the "Last updated" date at the top of this page and, for material changes, notify customers by email. Continued use of our service after changes constitutes acceptance of the updated policy.</p>
+
+    <h2>11. Contact Our Privacy Team</h2>
+    <p>For any privacy-related questions, requests, or concerns:<br>
+    <strong>Email:</strong> privacy@pawcertify.ca<br>
+    <strong>Mail:</strong> PawCertify Canada, Privacy Officer, [Address], Canada</p>
+  </div>
+  <footer style="background:var(--charcoal); padding:24px 5%; text-align:center;">
+    <p style="font-size:0.82rem; color:rgba(255,255,255,0.4);">© 2024 PawCertify Canada · <button onclick="showPage('home')" style="background:none;border:none;color:rgba(255,255,255,0.5);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.82rem; text-decoration:underline;">Back to Home</button></p>
+  </footer>
+</div>
+
+
+<!-- ════════════════════════════════════════ -->
+<!--            REFUND POLICY PAGE            -->
+<!-- ════════════════════════════════════════ -->
+<div class="page" id="page-refund">
+  <div class="inner-page">
+    <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
+    <h1>Refund & Satisfaction Policy</h1>
+    <p class="last-updated">Last updated: January 1, 2025</p>
+
+    <div class="policy-box">
+      We stand behind the quality of our certificates and want every PawCertify customer to be satisfied. Because our certificates are personalized digital products generated and delivered immediately upon purchase, all refund requests are reviewed individually by our support team.
+    </div>
+
+    <h2>Our Commitment to You</h2>
+    <p>If something is wrong with your certificate — a typo, a formatting error, a technical issue with delivery — we will make it right. Reach out to us and we'll correct it promptly at no additional cost. Your satisfaction is important to us.</p>
+
+    <h2>How to Request Assistance</h2>
+    <p>Please <strong>do not attempt a chargeback</strong> before contacting us — we respond quickly and resolve most issues the same day. To request a correction or raise a concern about your order:</p>
+    <ul>
+      <li>Email us at <strong>support@pawcertify.ca</strong> within 14 days of your purchase.</li>
+      <li>Include your order number and a description of the issue.</li>
+      <li>Our team will respond within 1 business day.</li>
+    </ul>
+
+    <h2>Why We Cannot Offer Automatic Refunds</h2>
+    <p>Unlike physical products that can be returned, digital certificates present unique considerations:</p>
+    <ul>
+      <li>Your personalized certificate is generated and delivered immediately upon payment.</li>
+      <li>Once issued, a registration entry is created in our database under your dog's name and your details.</li>
+      <li>The certificate cannot be "returned" — it has been received and may have been used.</li>
+      <li>The registration number, once assigned, is permanently associated with your dog's record.</li>
+    </ul>
+    <p>For these reasons, we do not offer unconditional refunds once a certificate has been issued and delivered. This policy protects the integrity of our registry and ensures fair access for all customers.</p>
+
+    <h2>Circumstances Where We May Issue Refunds</h2>
+    <p>Our team reviews each case with care. Refunds or account credits may be considered where:</p>
+    <ul>
+      <li>A duplicate order was placed by mistake and neither certificate has been downloaded or used.</li>
+      <li>A significant technical error on our part resulted in non-delivery (where we cannot resolve the delivery issue).</li>
+      <li>Other exceptional circumstances, assessed at management's discretion.</li>
+    </ul>
+
+    <h2>Physical Products (Premium Package)</h2>
+    <p>Physical items (vest, laminated card, collar tag) included in the Premium package may be returned within 14 days of receipt if they are unused, in original condition, and in original packaging. Return shipping costs are the customer's responsibility. Refunds for physical items are processed within 5–7 business days of receipt. The digital component of a Premium package is subject to the digital certificate policy above.</p>
+
+    <h2>Contact Us</h2>
+    <p>We genuinely want to help. Before assuming you can't get resolution, <strong>please contact us first</strong> — you may be surprised at how quickly we can help.</p>
+    <p><strong>Email:</strong> support@pawcertify.ca<br>
+    <strong>Response time:</strong> Within 1 business day (Mon–Fri)</p>
+  </div>
+  <footer style="background:var(--charcoal); padding:24px 5%; text-align:center;">
+    <p style="font-size:0.82rem; color:rgba(255,255,255,0.4);">© 2024 PawCertify Canada · <button onclick="showPage('home')" style="background:none;border:none;color:rgba(255,255,255,0.5);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.82rem; text-decoration:underline;">Back to Home</button></p>
+  </footer>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── PAGE ROUTING ───
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function scrollTo_(id) {
+  showPage('home');
+  setTimeout(() => {
+    const el = document.querySelector(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 80);
+}
+
+// ─── MOBILE MENU ───
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ─── SCROLL ANIMATIONS ───
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ─── QUIZ ───
+let quizAnswers = {};
+let currentQ = 1;
+
+function nextQ(next, btn, answer) {
+  document.querySelector('#q' + currentQ + ' .quiz-option.selected')?.classList.remove('selected');
+  btn.classList.add('selected');
+  quizAnswers['q' + currentQ] = answer;
+  setTimeout(() => {
+    document.getElementById('dot' + currentQ).classList.remove('active');
+    document.getElementById('dot' + currentQ).classList.add('done');
+    document.getElementById('q' + currentQ).classList.remove('active');
+    currentQ = next;
+    if (next <= 4) {
+      document.getElementById('dot' + next).classList.add('active');
+      document.getElementById('q' + next).classList.add('active');
+    }
+  }, 280);
+}
+
+function showResult(btn, behavior) {
+  btn.classList.add('selected');
+  quizAnswers.behavior = behavior;
+  const q1 = quizAnswers.q1;
+  const q2 = quizAnswers.q2;
+
+  let title, desc;
+  if (q1 === 'therapy_volunteer' || q2 === 'volunteer') {
+    title = '🏥 You qualify for a Therapy Dog Certificate!';
+    desc = 'Your dog sounds like a wonderful therapy candidate. A Therapy Dog Certificate gives you professional identification for hospital, school, and care facility visits — making your volunteer work smoother and more impactful.';
+  } else if (q2 === 'tasks') {
+    title = '🐕‍🦺 You qualify for a Service Dog Certificate!';
+    desc = 'Based on your answers, a Service Dog Certificate is the ideal fit. This is our most comprehensive credential — giving you strong documentation for public access, housing, and travel across all Canadian provinces.';
+  } else if (q2 === 'comfort') {
+    title = '🤗 You qualify for an ESA Certificate!';
+    desc = 'An Emotional Support Animal Certificate is a great match for your situation. It provides professional identification that communicates your dog\'s role to landlords, housing providers, and caregivers — all in one polished credential.';
+  } else {
+    title = '✅ Great news — your dog qualifies!';
+    desc = 'Based on your answers, we have the right certificate for you. Our team can help you choose the best fit — or simply take a look at our three certificate options below and pick the one that resonates most.';
+  }
+
+  setTimeout(() => {
+    document.getElementById('q4').classList.remove('active');
+    document.getElementById('qresult').classList.add('active');
+    document.getElementById('result-title').textContent = title;
+    document.getElementById('result-desc').innerHTML = desc;
+  }, 280);
+}
+
+function resetQuiz() {
+  quizAnswers = {};
+  currentQ = 1;
+  document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.progress-dot').forEach(d => d.classList.remove('active','done'));
+  document.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+  document.getElementById('q1').classList.add('active');
+  document.getElementById('dot1').classList.add('active');
+}
+
+// ─── FAQ TOGGLE ───
+function toggleFAQ(btn) {
+  const item = btn.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// ─── PROVINCE GUIDE ───
+const provinceData = {
+  ON: {
+    name: '🏙️ Ontario — Broadest Service Animal Access in Canada',
+    content: `<p>Ontario offers the <strong>strongest service animal protections</strong> in Canada. Under the AODA and the Ontario Human Rights Code, any animal — not just dogs — can qualify as a service animal, and emotional support alone is sufficient (with a note from a regulated health professional). There is no breed, size, or age restriction.</p>
+    <p>Businesses, transit operators, restaurants, hotels, and landlords must accommodate service animals in all areas accessible to the public. A PawCertify certificate, alongside a letter from your healthcare provider, gives you powerful documentation to present in any access situation in Ontario.</p>`
+  },
+  BC: {
+    name: '🏔️ British Columbia — Guide Dog and Service Dog Act',
+    content: `<p>BC has a dedicated Guide Dog and Service Dog Act that provides strong protections for handlers with trained service animals. Additionally, BC offers a <strong>voluntary government public access test</strong> (PAT) — taken every 2 years — for owner-trained dogs not from accredited programs.</p>
+    <p>Even without the PAT, handlers are still protected under the BC Human Rights Code. A PawCertify certificate is valuable for daily access situations and can serve as supporting documentation alongside the CTA requirements for commercial air and rail travel.</p>`
+  },
+  AB: {
+    name: '🌾 Alberta — Dedicated Service Dog Act',
+    content: `<p>Alberta's Service Dog Act provides clear rights for handlers with trained service animals. An <strong>annual voluntary public access test</strong> is available for owner-trained dogs. Task training (3+ tasks) is expected for service dog status.</p>
+    <p>Uncertified teams are still protected under the Alberta Human Rights Act. A PawCertify certificate strengthens your documentation for public access, housing, and particularly for airlines regulated by the CTA that may request written proof of training.</p>`
+  },
+  NS: {
+    name: '⚓ Nova Scotia — Blind Persons\' Rights Act + Human Rights',
+    content: `<p>Nova Scotia offers a <strong>voluntary biennial public access test</strong> alongside strong Human Rights Act protections for service animal handlers. Task training is expected, and handlers benefit from medical documentation confirming their need for a service animal.</p>
+    <p>Whether or not you pursue the voluntary PAT, a PawCertify certificate is an excellent daily-use credential that builds confidence with businesses, hotels, and transit providers throughout Nova Scotia.</p>`
+  },
+  QC: {
+    name: '⚜️ Quebec — Charter of Human Rights and Freedoms',
+    content: `<p>Quebec's Charter of Human Rights and Freedoms protects service animal handlers. Quebec has a unique requirement: service dogs should wear a <strong>visual marker</strong> identifying them as a service animal. Our certificate and ID documentation can form part of this visible identification approach.</p>
+    <p>PawCertify can help you create a professional, visible identification kit for Quebec. We recommend pairing your certificate with a clearly labeled vest — available in our Premium package — to meet Quebec's visual marker expectation.</p>`
+  },
+  MB: {
+    name: '🌻 Manitoba — Manitoba Human Rights Code',
+    content: `<p>Manitoba's Human Rights Code provides strong protection for service animal handlers. Any animal can qualify as a service animal, and there is no mandatory certification program. Handlers are protected in all public places, transportation, and housing situations.</p>
+    <p>A PawCertify certificate gives Manitoba handlers a professional, verifiable credential to present to businesses and landlords — significantly reducing disputes and making daily access smoother across the province.</p>`
+  },
+  SK: {
+    name: '🌾 Saskatchewan — Saskatchewan Human Rights Code',
+    content: `<p>Saskatchewan's Human Rights Code protects service animal handlers. Any animal can be a service animal, and there is no specific service dog legislation. Handlers are protected in all public spaces and housing under the Code.</p>
+    <p>Since Saskatchewan has no formal certification system, a PawCertify certificate is especially valuable — it provides the professional documentation that businesses and landlords in the province can reference and verify.</p>`
+  },
+  NB: {
+    name: '🌊 New Brunswick — New Brunswick Human Rights Act',
+    content: `<p>The New Brunswick Human Rights Act protects service animal handlers from discrimination. Any animal trained to assist with a disability can be a service animal. Handlers are protected in public spaces, housing, and commercial services.</p>
+    <p>A PawCertify certificate gives New Brunswick handlers a clear, professional credential to present in any situation — reducing the need for verbal explanations and making public access more dignified and straightforward.</p>`
+  },
+  NL: {
+    name: '🐟 Newfoundland & Labrador — Service Dog Act',
+    content: `<p>Newfoundland & Labrador has a dedicated <strong>Service Dog Act</strong> that provides specific legal protections beyond the general Human Rights Code. This gives NL handlers some of the clearest legal grounding in Atlantic Canada for public access rights.</p>
+    <p>A PawCertify certificate complements NL's Service Dog Act protections — giving you a verifiable credential that businesses can quickly confirm, reducing disputes before they start.</p>`
+  },
+  PE: {
+    name: '🦞 Prince Edward Island — PEI Human Rights Act',
+    content: `<p>The Prince Edward Island Human Rights Act protects service animal handlers from discrimination in public places, housing, and services. There is no provincial certification program, making private identification particularly helpful.</p>
+    <p>On PEI, a PawCertify certificate is a valuable tool for navigating access situations professionally — whether in Charlottetown businesses, rental properties, or when travelling on and off the island.</p>`
+  }
+};
+
+function showProvince(code, card) {
+  const data = provinceData[code];
+  if (!data) return;
+  document.querySelectorAll('.province-card').forEach(c => c.classList.remove('active'));
+  card.classList.add('active');
+  const detail = document.getElementById('provinceDetail');
+  document.getElementById('prov-name').textContent = data.name;
+  document.getElementById('prov-content').innerHTML = data.content;
+  detail.classList.add('active');
+  setTimeout(() => detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+}
+
+// ─── VERIFICATION TOOL ───
+// HOW THIS WORKS IN PRODUCTION:
+// 1. When a customer purchases, your backend creates a DB record:
+//    { id: "PC-2024-07841", dogName: "Buddy", certType: "Service Dog", issueDate: "2024-01-15", status: "active" }
+// 2. This verify function calls GET /api/verify?id=PC-2024-07841
+// 3. Your backend queries the DB and returns the record (minus personal contact info)
+// 4. The frontend displays the result
+// Currently using demo mode with a hardcoded sample registration.
+
+const DEMO_RECORDS = {
+  'PC-2024-07841': { dogName: 'Buddy', breed: 'Golden Retriever', certType: 'Service Dog', issueDate: 'January 15, 2024', handler: 'M. K.', status: 'active' },
+  'PC-2024-03312': { dogName: 'Luna', breed: 'Labrador Retriever', certType: 'Emotional Support Animal', issueDate: 'March 3, 2024', handler: 'S. B.', status: 'active' },
+  'PC-2024-09901': { dogName: 'Milo', breed: 'Border Collie', certType: 'Therapy Dog', issueDate: 'September 20, 2024', handler: 'J. M.', status: 'active' },
+};
+
+function verifyDog() {
+  const input = document.getElementById('verifyInput').value.trim().toUpperCase().replace(/\s/g,'');
+  const result = document.getElementById('verifyResult');
+  const content = document.getElementById('verifyContent');
+
+  if (!input) { showToast('Please enter a registration number'); return; }
+
+  result.style.display = 'block';
+  result.className = 'verify-result pending';
+  content.innerHTML = '<p style="color:rgba(255,255,255,0.7); text-align:center; padding:8px 0;">🔍 Searching registry...</p>';
+
+  setTimeout(() => {
+    const record = DEMO_RECORDS[input];
+    if (record) {
+      result.className = 'verify-result success';
+      content.innerHTML = `
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+          <span style="font-size:1.8rem;">✅</span>
+          <div>
+            <strong style="color:white; font-size:1rem; display:block;">Registration Verified</strong>
+            <span style="font-size:0.82rem; color:rgba(255,255,255,0.6);">This dog is registered in the PawCertify Canada database</span>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:0.88rem;">
+          <div style="background:rgba(255,255,255,0.07); padding:12px; border-radius:8px;">
+            <div style="color:rgba(255,255,255,0.5); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Dog Name</div>
+            <div style="color:white; font-weight:600;">${record.dogName}</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.07); padding:12px; border-radius:8px;">
+            <div style="color:rgba(255,255,255,0.5); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Breed</div>
+            <div style="color:white; font-weight:600;">${record.breed}</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.07); padding:12px; border-radius:8px;">
+            <div style="color:rgba(255,255,255,0.5); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Certificate Type</div>
+            <div style="color:white; font-weight:600;">${record.certType}</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.07); padding:12px; border-radius:8px;">
+            <div style="color:rgba(255,255,255,0.5); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Registration #</div>
+            <div style="color:white; font-weight:600;">${input}</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.07); padding:12px; border-radius:8px;">
+            <div style="color:rgba(255,255,255,0.5); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Issue Date</div>
+            <div style="color:white; font-weight:600;">${record.issueDate}</div>
+          </div>
+          <div style="background:rgba(127,184,150,0.2); padding:12px; border-radius:8px; border:1px solid rgba(127,184,150,0.3);">
+            <div style="color:rgba(255,255,255,0.5); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Status</div>
+            <div style="color:#7fb896; font-weight:700;">✓ Active & Valid</div>
+          </div>
+        </div>
+        <p style="font-size:0.75rem; color:rgba(255,255,255,0.35); margin-top:12px;">Handler identity is kept private. PawCertify Canada is a private registry — not a government database.</p>
+      `;
+    } else {
+      result.className = 'verify-result error';
+      content.innerHTML = `
+        <div style="display:flex; align-items:flex-start; gap:12px; color:rgba(255,255,255,0.9);">
+          <span style="font-size:1.8rem; flex-shrink:0;">❌</span>
+          <div>
+            <strong style="display:block; margin-bottom:6px;">Registration Not Found</strong>
+            <span style="font-size:0.88rem; color:rgba(255,255,255,0.65);">The number <strong>"${input}"</strong> was not found in our registry. Please double-check the number on the certificate and try again. Numbers follow the format <strong>PC-YYYY-XXXXX</strong>.</span>
+            <div style="margin-top:10px; font-size:0.82rem; color:rgba(255,255,255,0.45);">If you believe this is an error, contact us at hello@pawcertify.ca</div>
+          </div>
+        </div>
+      `;
+    }
+  }, 900);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const vi = document.getElementById('verifyInput');
+  if (vi) vi.addEventListener('keypress', e => { if (e.key === 'Enter') verifyDog(); });
+});
+
+// ─── CONTACT FORM ───
+function submitForm() {
+  showToast('✓ Message sent! We\'ll respond within 2–4 hours.');
+}
+
+// ─── TOAST ───
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 3500);
+}
+
+// ─── WALLET BUTTON DEMO ───
+document.querySelectorAll('.wallet-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    showToast('📱 In production, this opens the wallet pass. Powered by PassKit or WalletPass.io API.');
+  });
+});
+</script>
+</body>
+</html>
